@@ -198,7 +198,7 @@ export async function POST(req: Request) {
     <div style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 20px 36px; text-align: center;">
       <p style="color: #94a3b8; font-size: 0.78rem; margin: 0;">
         © ${new Date().getFullYear()} Chatversio AI · Karachi, Pakistan<br/>
-        <a href="mailto:saif@chatversio-ai.com" style="color: #94a3b8;">saif@chatversio-ai.com</a> · <a href="mailto:esha@chatversio-ai.com" style="color: #94a3b8;">esha@chatversio-ai.com</a>
+        <a href="mailto:saif.khan@chatversio-ai.com" style="color: #94a3b8;">saif.khan@chatversio-ai.com</a> · <a href="mailto:esha@chatversio-ai.com" style="color: #94a3b8;">esha@chatversio-ai.com</a>
       </p>
     </div>
   </div>

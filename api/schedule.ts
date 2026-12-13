@@ -269,7 +269,7 @@ async function sendConfirmationEmail(data: {
     <div style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 24px 40px; text-align: center;">
       <p style="color: #94a3b8; font-size: 0.78rem; margin: 0 0 6px;">© ${new Date().getFullYear()} Chatversio AI · Karachi, Pakistan</p>
       <p style="color: #94a3b8; font-size: 0.78rem; margin: 0;">
-        <a href="mailto:saif@chatversio-ai.com" style="color: #63daff; text-decoration: none;">saif@chatversio-ai.com</a> · <a href="mailto:esha@chatversio-ai.com" style="color: #63daff; text-decoration: none;">esha@chatversio-ai.com</a>
+        <a href="mailto:saif.khan@chatversio-ai.com" style="color: #63daff; text-decoration: none;">saif.khan@chatversio-ai.com</a> · <a href="mailto:esha@chatversio-ai.com" style="color: #63daff; text-decoration: none;">esha@chatversio-ai.com</a>
       </p>
     </div>
 
@@ -304,6 +304,8 @@ async function sendOwnerNotification(data: {
 
 // ── Main POST handler ─────────────────────────────────────────
 export async function POST(req: Request) {
+  // Tracks which step is running so the server log shows exactly where a failure happened.
+  let stage = 'read request'
   try {
     const body = await req.json()
     const name = typeof body.name === 'string' ? body.name.trim() : ''
@@ -343,6 +345,7 @@ export async function POST(req: Request) {
     }
 
     // 4. Check Google Calendar for conflicts
+    stage = 'check Google Calendar availability'
     const available = await isSlotAvailable(date, time)
     if (!available) {
       return Response.json(
@@ -358,6 +361,7 @@ export async function POST(req: Request) {
     }
 
     // 6. Add to Google Calendar — capture response to extract Meet link
+    stage = 'create Google Calendar event'
     const calendarEvent = await addToCalendar({ name, email, date, time, platform, meetingLink })
 
     // 7. Extract Google Meet link from Calendar API response
@@ -386,8 +390,8 @@ export async function POST(req: Request) {
 
     return Response.json({ success: true })
 
-  } catch (err) {
-    console.error('Schedule API error:', err)
-    return Response.json({ error: 'We could not complete your booking. Please try again, or email saif@chatversio-ai.com or esha@chatversio-ai.com and we will arrange a time.' }, { status: 500 })
+  } catch (err: any) {
+    console.error(`Schedule API error while trying to ${stage}:`, err?.response?.data || err?.errors || err?.message || err)
+    return Response.json({ error: 'We could not complete your booking. Please try again, or email saif.khan@chatversio-ai.com or esha@chatversio-ai.com and we will arrange a time.' }, { status: 500 })
   }
 }
