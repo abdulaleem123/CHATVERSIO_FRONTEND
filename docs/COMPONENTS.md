@@ -10,6 +10,7 @@ All generated sections live in `components/`. The generator's shared helpers pro
 | Headset turntable | `.turntable` / `setupTurntable` | Drag, previous/next, keyboard arrows and Home; 40-image fallback |
 | Motion control | `motion_button()` / `.motion` | Persistent preference; respects OS reduced-motion setting |
 | Showreel | `film()` / `#showreel` | Native modal, video playback, sound switch, transcript, captions and Escape |
+| Product video | `product_video()` / `#product-video` | Light section (same as the workflow section): heading and three numbered agent rows on the left, browser-framed inline player on the right; loads `/media/after-hours.mp4` on click, pauses when scrolled away |
 | Agent cards | `solution_wall()` / `.cast-posters` | Links to the three main service pages |
 | Workflow demonstration | `story()` / `.story`, `#story-data` | Four industries, three scenes, callback/booking outcomes, audio and prefilled enquiry links |
 | Supporting-service directory | `directory()` / `.directory` | Five category filters, visible counts, all 15 supporting-service links |

@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 import json
+import hashlib
 from content import services, faq, PERSONAS, PROFILES, STORIES, INTEGRATIONS, DELIVERY
 
 ROOT = Path(__file__).resolve().parent
@@ -74,6 +75,11 @@ def footer():
         <div class="footer-legal">{link('/privacy-policy/','Privacy Policy')}<span aria-hidden="true">·</span>{link('/terms/','Terms of Service')}</div></div>
     </div></footer>'''
 
+def asset(name):
+    """Versioned URL so browsers never combine new HTML with an old cached stylesheet or script."""
+    data=(OUT/name).read_bytes() if (OUT/name).exists() else b''
+    return f'/{name}?v='+hashlib.md5(data).hexdigest()[:8]
+
 def page(path, name, description, body, theme='dark'):
     f=OUT/path.strip('/')/'index.html'
     f.parent.mkdir(parents=True,exist_ok=True)
@@ -85,7 +91,7 @@ def page(path, name, description, body, theme='dark'):
     <meta property="og:image" content="https://www.chatversio-ai.com/media/home-preview.jpg">
     <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/media/favicon-48.png" sizes="48x48"><link rel="icon" type="image/png" href="/media/favicon-96.png" sizes="96x96"><link rel="icon" type="image/png" href="/media/favicon-192.png" sizes="192x192"><link rel="icon" type="image/png" href="/media/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/media/apple-touch-icon.png"><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/jakarta-700.woff" as="font" type="font/woff" crossorigin>
-    <link rel="stylesheet" href="/style.css"><script src="/site-config.js" defer></script><script src="/studio.js" defer></script><script src="/integration.js" defer></script></head>
+    <link rel="stylesheet" href="{asset('style.css')}"><script src="{asset('site-config.js')}" defer></script><script src="{asset('studio.js')}" defer></script><script src="{asset('integration.js')}" defer></script></head>
     <body class="theme-{theme}"><a class="skip" href="#main">Skip to content</a>{nav(path)}
     <main id="main" tabindex="-1">{body}</main>{footer()}</body></html>''')
 
@@ -93,7 +99,7 @@ def film():
     return f'''<dialog id="showreel" aria-labelledby="film-title">
       <div class="film-head"><div>{eyebrow('Chatversio / Demo film')}<h2 id="film-title">After hours.</h2></div>
       <button type="button" data-close-film class="round icon-close" aria-label="Close demo film"></button></div>
-      <video controls muted playsinline preload="none" data-src="/media/after-hours.mp4" poster="/media/film-poster.webp">
+      <video controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" muted playsinline preload="none" data-src="/media/after-hours.mp4" poster="/media/film-poster.webp">
         <track kind="captions" srclang="en" label="English" src="/media/after-hours.vtt">
       </video><div class="film-foot"><details><summary>Read the transcript</summary><p>The caller asks, “My AC stopped cooling. Can I get a visit tomorrow?” The agent replies, “What’s your ZIP code? And does tomorrow morning work?” Dispatch receives the repair request, service area and requested visit time.</p></details>
       <button type="button" class="film-sound" aria-pressed="false" aria-label="Enable film sound">Sound off</button>
@@ -129,7 +135,7 @@ def hero():
       <div class="gear-view" id="view-gear" data-scene-id="gear" hidden>
         <div class="turntable" tabindex="0" role="group" aria-label="3D studio headset. Drag horizontally or use the left and right arrow keys to rotate.">
           {img('headset','Chrome and blue studio headset with a boom microphone','hero-poster',False,'(max-width:720px) 90vw, 48vw')}
-          <video class="hero-loop" data-src="/media/operator-loop.webm" muted loop playsinline disablepictureinpicture aria-hidden="true" preload="none"></video>
+          <video class="hero-loop" data-src="/media/operator-loop.webm" muted loop playsinline disablepictureinpicture oncontextmenu="return false" aria-hidden="true" preload="none"></video>
           <img class="turn-frame" alt="" hidden width="690" height="690"></div>
         <div class="turn-controls"><button class="turn-arrow prev" aria-label="Rotate headset left" type="button">{arrow()}</button>
         <span>Drag to turn <i>360°</i></span><button type="button" class="turn-arrow" aria-label="Rotate headset right">{arrow()}</button></div>
@@ -139,6 +145,25 @@ def hero():
     </figure></div>
     <div class="hero-end wrap"><a href="#solutions" class="scroll-cue"><i></i> Meet the agents</a>{motion_button()}</div>
     </section><script type="module" src="/hero-3d.js"></script>'''+film()
+
+def product_video():
+    rows=''.join(f'''<a class="pv-row" href="/services/{slug}/"><span class="pv-num">{n}</span><span class="pv-row-title">{title}</span>{arrow()}<span class="pv-row-desc">{desc}</span></a>''' for n,title,slug,desc in [
+        ('01','Chat Agent','website-assistants','Answers website visitors and captures what they need.'),
+        ('02','Sales Agent','sales-automation','Follows up with buyers so no lead goes cold.'),
+        ('03','Voice Agent','voice-assistants','Takes calls after hours and arranges the next step.')])
+    return f'''<section class="product-video light" id="product-video" aria-labelledby="product-video-title"><div class="wrap pv-layout">
+    <div class="pv-head">{eyebrow('Product video')}<h2 id="product-video-title">Three agents.<br><em>One team.</em></h2></div>
+    <figure class="pv-frame" aria-label="Chatversio product video">
+      <div class="pv-bar" aria-hidden="true"><span class="pv-dots"><i></i><i></i><i></i></span><span class="pv-url">chatversio-ai.com</span></div>
+      <div class="pv-screen" data-state="idle">
+        <video class="pv-video" controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" playsinline preload="metadata" src="/media/Product%20video.mp4#t=0.1" aria-label="Chatversio product video"></video>
+        <button type="button" class="pv-play" aria-label="Play product video"><span class="pv-play-ring"><i class="play-icon" aria-hidden="true"></i></span></button>
+      </div>
+    </figure>
+    <div class="pv-list"><div class="pv-meta"><span>Product video</span><span class="pv-dur"></span></div>
+      <div class="pv-rows">{rows}</div>
+      <div class="actions">{cta(BOOK,'Book a discovery call','black')}{link('/services/','Explore our services '+arrow(),'text-link')}</div></div>
+    </div></section>'''
 
 def channel_band():
     entries=[('Chat Agent','website-assistants'),('Sales Agent','sales-automation'),('Voice Agent','voice-assistants'),('Document processing','documents'),('Lead generation','lead-generation'),('Connected workflows','integrations')]
@@ -372,7 +397,7 @@ def terms_page():
 
 def build():
     (OUT/'media').mkdir(exist_ok=True,parents=True)
-    page('/','Chat Agent, Sales Agent & Voice Agent','Meet the three Chatversio AI agents for conversations, sales follow-up and calls. Explore the systems and integrations that support them.',hero()+channel_band()+solution_wall()+story()+coverage()+integrations()+process()+why()+questions()+closing())
+    page('/','Chat Agent, Sales Agent & Voice Agent','Meet the three Chatversio AI agents for conversations, sales follow-up and calls. Explore the systems and integrations that support them.',hero()+channel_band()+product_video()+solution_wall()+story()+coverage()+integrations()+process()+why()+questions()+closing())
     page('/services/','Agent solutions','Explore Chat, Sales and Voice Agents, plus document processing, social channels, lead generation and third-party integrations.',services_page())
     for i,s in enumerate(services):
         page('/services/'+s[1]+'/',s[0],s[2],service_page(i,s))

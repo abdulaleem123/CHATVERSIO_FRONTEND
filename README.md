@@ -1,6 +1,6 @@
 # Chatversio AI — frontend developer handoff
 
-This is the complete source for the approved blue Chatversio design, including the final original-style footer and supplied logo. It contains 23 ready-to-serve pages, 15 reusable HTML sections, all local media and fonts, four real GLB models, editable Blender scripts, the Three.js scene, and form integration code.
+This is the complete source for the approved blue Chatversio design, including the final original-style footer and supplied logo. It contains 23 ready-to-serve pages, 16 reusable HTML sections, all local media and fonts, four real GLB models, editable Blender scripts, the Three.js scene, and form integration code.
 
 The visual baseline is approved website version 7 (source commit `88629d9f62e97cca44f671003ec496b461127d15`). This export adds enquiry and meeting-request submission to the previously preview-only forms. It does not change the published website.
 
@@ -36,7 +36,7 @@ npm run check
 | `dist/` | Complete deployable frontend: all pages, CSS, scripts and media |
 | `build.py` | Named components and page composition; main source of the HTML |
 | `content.py` | Service content, scenarios, integrations, FAQs and process steps |
-| `components/` | 15 exported HTML partials for adapting sections into your stack |
+| `components/` | 16 exported HTML partials for adapting sections into your stack |
 | `dist/style.css`, `dist/footer.css` | Approved responsive styling and final footer styling |
 | `dist/studio.js` | Navigation, audio, demo, filters, accordions, animation controls |
 | `dist/integration.js`, `dist/site-config.js` | Actual form submission and public endpoint configuration |

@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT))
 import build
 pieces={
     'header':lambda:build.nav('/'), 'footer':build.footer, 'hero':build.hero,
-    'channel-band':build.channel_band, 'agent-cards':build.solution_wall,
+    'channel-band':build.channel_band, 'product-video':build.product_video, 'agent-cards':build.solution_wall,
     'workflow-demo':build.story, 'coverage':build.coverage,
     'integrations':build.integrations, 'process':build.process,
     'why-chatversio':build.why, 'faq':build.questions,

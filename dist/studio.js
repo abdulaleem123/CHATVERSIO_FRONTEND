@@ -279,6 +279,34 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});
   }
 
+  // Visitors can watch the videos but get no download button or "Save video as" menu.
+  document.addEventListener('contextmenu',e=>{if(e.target instanceof Element&&e.target.closest('video'))e.preventDefault();});
+  all('video').forEach(v=>{v.setAttribute('controlsList','nodownload noremoteplayback');v.disablePictureInPicture=true;});
+
+  function setupProductVideo(screen) {
+    const video=one('.pv-video',screen),play=one('.pv-play',screen);
+    function start() {
+      video.controls=true;video.muted=false;if(video.currentTime<.2)video.currentTime=0;
+      screen.dataset.state='playing';
+      video.play().catch(()=>{ video.muted=true;video.play().catch(()=>{ /* The native controls remain available. */ }); });
+    }
+    const dur=one('.pv-dur');
+    function showDuration() {
+      if(!dur||!isFinite(video.duration))return;
+      const t=Math.round(video.duration);
+      dur.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+    }
+    video.addEventListener('loadedmetadata',showDuration);if(video.readyState>0)showDuration();
+    play.addEventListener('click',start);
+    // Keep the page quiet: pause when scrolled away, when the tab is hidden or when the demo film opens.
+    if('IntersectionObserver' in window) new IntersectionObserver(entries=>{
+      if(!entries[0].isIntersecting && !video.paused)video.pause();
+    },{threshold:.15}).observe(screen);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});
+    document.addEventListener('filmstate',()=>{if(body.classList.contains('film-open'))video.pause();});
+    video.addEventListener('ended',()=>{video.controls=false;video.currentTime=0;screen.dataset.state='idle';});
+  }
+
   function setupStory(storyRoot) {
     const cases=JSON.parse(one('#story-data').textContent);
     const stage=one('.story-stage',storyRoot);
@@ -488,5 +516,6 @@
   if(one('.cast-stage'))setupCast(one('.cast-stage'));
   if(one('.turntable'))setupTurntable(one('.turntable'));
   if(one('#showreel'))setupReel(one('#showreel'));
+  if(one('.pv-screen'))setupProductVideo(one('.pv-screen'));
   if(one('#story-data'))setupStory(one('.story'));
 })();
